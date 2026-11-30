@@ -1,0 +1,20 @@
+{
+  "name": "nth-native-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Staged HTML/CSS to native C++ compiler with an iPad-friendly browser IDE",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "stage:site": "npm run build && node scripts/stage-site.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "compile": "node dist/compiler/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "typescript": "^5.8.2"
+  }
+}

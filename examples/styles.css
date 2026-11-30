@@ -1,0 +1,16 @@
+:root { --surface: #1b1b1d; --line: #333338; --muted: #a0a0a6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #101011; color: #f0f0f1; font-family: Arial, sans-serif; }
+.page { width: 880px; margin: 0 auto; padding: 28px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.action { background: #e8e8e9; color: #151517; border-radius: 6px; padding: 11px 16px; }
+.hero { padding: 54px 0 36px; }
+.label { color: #9d9da4; font-size: 11px; }
+h1 { font-size: 46px; }
+.hero p { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.card b { color: #92929a; font-size: 11px; }
+.card h2 { font-size: 18px; }
+.card p { color: var(--muted); font-size: 12px; }
+@media (max-width: 700px) { .page { width: 100%; } .cards { grid-template-columns: 1fr; } }

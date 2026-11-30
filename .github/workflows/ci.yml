@@ -1,0 +1,42 @@
+name: compiler-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  exported-native-project:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install raylib Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxi-dev libxcursor-dev libxinerama-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev
+      - name: Export complete sample project
+        run: |
+          npm run build
+          npm run compile -- examples/index.html --css examples/styles.css --project exported-app
+      - name: Configure exported project
+        run: cmake -S exported-app -B exported-app/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build generated native project
+        run: cmake --build exported-app/build --config Release --parallel 2
